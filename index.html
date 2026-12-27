@@ -1,10 +1,7 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
-<title>CCCRU</title>
-<meta name="description" content="The CCCRU is a Toronto collective of YouTubers who share a studio. Read the manifesto, meet the members, see who has come through the studio, and get in touch.">
-<meta property="og:title" content="CCCRU">
-<meta property="og:description" content="A Toronto collective of YouTubers who share a studio.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 fill=%27%23020a05%27/%3E%3Cpath d=%27M3 4l4 4-4 4%27 fill=%27none%27 stroke=%27%235cff9d%27 stroke-width=%272%27/%3E%3Crect x=%278%27 y=%2711%27 width=%275%27 height=%272%27 fill=%27%235cff9d%27/%3E%3C/svg%3E">
-
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>CCCRU Terminal (Copy)</title>
+<meta name="claude:search" content="A green-on-black retro terminal website for the CCCRU, a Toronto collective of YouTubers who share a studio. Visitors type any password, then browse a menu: a manifesto, member files with ASCII portraits, a relationship map, a blog, contact details, a donate page and a puzzle vault. It looks like an old CRT computer screen with scanlines and glowing text.">
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
@@ -364,6 +361,30 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center}
 .rz-node text.sub{font-size:16px;fill:var(--phos-dim);letter-spacing:.06em}
 .readout{margin:0;min-height:2.5em;border-top:2px dashed var(--phos-faint);padding-top:8px;overflow-wrap:anywhere}
 
+/* rhizome link stories + CJ */
+.rz-link.story{stroke:var(--phos);stroke-width:2.4}
+.rz-hit{stroke:transparent;stroke-width:16;fill:none;pointer-events:stroke;cursor:help}
+.rz-pop{position:absolute;z-index:3;left:0;top:0;max-width:min(380px, calc(100% - 16px));padding:8px 12px;border:1px solid var(--phos);background:rgba(2,10,5,.95);box-shadow:var(--box-glow);color:var(--phos-hi);text-shadow:var(--glow-hi);font-size:var(--t-sm);line-height:1.15;pointer-events:none;animation:win-in .25s var(--ease)}
+.rz-pop .who{display:block;color:var(--phos-dim);text-shadow:var(--glow);letter-spacing:.06em;margin-bottom:4px}
+.rz-node.cj .cj-big{opacity:0;fill:var(--phos-hi);stroke:none;font-size:17px;pointer-events:none;transform-box:fill-box;transform-origin:50% 55%;transform:translateX(var(--dx,31px));filter:drop-shadow(0 0 3px rgba(var(--phos-rgb),.9))}
+.rz-node.cj:hover .cj-big,.rz-node.cj:focus-visible .cj-big{opacity:1;animation:cjgrow 1.4s cubic-bezier(.55,0,.7,1) forwards}
+.rz-node.cj:hover .cj-x,.rz-node.cj:focus-visible .cj-x{opacity:0}
+.rz-node.cj .cj-rival{opacity:0;fill:var(--phos-hi);font-size:19px;letter-spacing:.12em;pointer-events:none}
+.rz-node.cj:hover .cj-rival,.rz-node.cj:focus-visible .cj-rival{animation:cjriv .5s steps(1) 1.4s forwards}
+@keyframes cjgrow{0%{transform:translateX(var(--dx,31px)) scale(1)}100%{transform:translateX(0) scale(var(--sx,7.5),3)}}
+@keyframes cjriv{0%{opacity:1}25%{opacity:0}50%{opacity:1}75%{opacity:.3}100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.rz-node.cj:hover .cj-big,.rz-node.cj:focus-visible .cj-big{animation:none;transform:scale(var(--sx,7.5),3)}.rz-node.cj:hover .cj-rival,.rz-node.cj:focus-visible .cj-rival{animation:none;opacity:1}.rz-pop{animation:none}}
+
+/* join */
+.branches{display:flex;flex-direction:column;gap:14px}
+.branch{border:1px solid var(--phos-faint);padding:10px 14px;display:flex;flex-direction:column;gap:4px;box-shadow:var(--box-glow-sm);transition:border-color .25s, box-shadow .25s, transform .25s var(--ease)}
+.branch:hover{border-color:var(--phos-dim);box-shadow:var(--box-glow);transform:translateX(6px)}
+.branch h3{margin:0;font-weight:400;font-size:var(--t-lg);line-height:1.05;letter-spacing:.04em;color:var(--phos-hi);text-shadow:var(--glow-hi)}
+.branch p{margin:0}
+.branch a,.join-link{color:var(--phos-hi);text-shadow:var(--glow-hi);overflow-wrap:anywhere}
+.branch a{font-size:var(--t-lg);align-self:flex-start}
+.branch a:hover,.branch a:focus-visible,.join-link:hover,.join-link:focus-visible{background:var(--phos);color:var(--ink);text-shadow:none;outline:none}
+
 /* vault */
 .hazard{border:2px solid var(--phos);box-shadow:var(--box-glow-lg);display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;padding:18px 20px}
 .hazard pre{margin:0;font-family:var(--f-art);font-size:16px;line-height:1.05;color:var(--phos-hi);text-shadow:var(--glow-hi);animation:hzblink 1.4s steps(1) infinite}
@@ -449,7 +470,7 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center}
   #cursor.hover .reticle,#cursor.hover .arrow polygon{animation:none}
 }
 </style>
-</head><body>
+
 <canvas id="static" aria-hidden="true"></canvas>
 
 <!-- ======================= SPLASH ======================= -->
@@ -501,11 +522,12 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center}
           </div>
           <nav class="menu" id="home-menu" aria-label="Directories">
             <button class="mi" type="button" data-item="manifesto" data-key="1"><span class="k">1</span><span class="n">MANIFESTO</span><span class="lead"></span><span class="d">MISSION STATEMENT</span></button>
-            <button class="mi" type="button" data-item="personnel" data-key="2"><span class="k">2</span><span class="n">PERSONNEL</span><span class="lead"></span><span class="d">MEMBER FILES</span></button>
+            <button class="mi" type="button" data-item="rhizome" data-key="2"><span class="k">2</span><span class="n">RHIZOME</span><span class="lead"></span><span class="d">RELATIONSHIP MAP</span></button>
             <button class="mi" type="button" data-item="dictates" data-key="3"><span class="k">3</span><span class="n">DICTATES</span><span class="lead"></span><span class="d">TRANSMISSIONS</span></button>
             <button class="mi" type="button" data-item="hotline" data-key="4"><span class="k">4</span><span class="n">HOTLINE</span><span class="lead"></span><span class="d">OFFICIAL CONTACT</span></button>
             <button class="mi" type="button" data-item="vault" data-key="5"><span class="k">5</span><span class="n">VAULT</span><span class="lead"></span><span class="d">▒▒▒▒▒▒▒▒</span></button>
             <button class="mi" type="button" data-item="donate" data-key="6"><span class="k">6</span><span class="n">DONATE</span><span class="lead"></span><span class="d">SUPPORT THE STUDIO</span></button>
+            <button class="mi" type="button" data-item="join" data-key="7"><span class="k">7</span><span class="n">JOIN</span><span class="lead"></span><span class="d">SPLINTER CCCELLS</span></button>
           </nav>
         </div>
       </div>
@@ -570,6 +592,7 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center}
           <div class="btn-row"><button class="btn" type="button" data-go="personnel">◄ FORMAT SELECT</button><button class="btn" type="button" data-go="standard">STANDARD VIEW ►</button></div>
           <div class="rz-wrap" id="rz-wrap">
             <svg id="rz" role="group" aria-label="Map of studio members and guests"></svg>
+            <div class="rz-pop" id="rz-pop" role="status" hidden></div>
             <div class="rz-tools">
               <button class="btn" type="button" id="rz-in" aria-label="Zoom in">+</button>
               <button class="btn" type="button" id="rz-out" aria-label="Zoom out">−</button>
@@ -639,11 +662,12 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center}
     <!-- DONATE -->
     <section class="view" data-view="donate" hidden aria-labelledby="h-donate">
       <div class="win mid">
-        <div class="win-bar"><span><b>DONATE.TXT</b></span><span>PAYPAL ONLY</span></div>
+        <div class="win-bar"><span><b>DONATE.TXT</b></span></div>
         <div class="win-body">
-          <header class="vhead"><h2 id="h-donate">DONATE</h2><p>KEEP THE STUDIO RUNNING</p></header>
+          <header class="vhead"><h2 id="h-donate">DONATE</h2></header>
           <div class="don">
-            <p class="lede">The studio runs on money its members pool together. If you want to help keep it going, send money over PayPal to the account below.</p>
+            <p class="lede">The CCCRU stays afloat from a bunch of scatterbrained artists pooling their resources. If for some reason you are interested in donating your hard-earned Financial Capital to our organization or want to otherwise sponsor the studio, email <a class="join-link" href="mailto:anticentrism@gmail.com">anticentrism@gmail.com</a>.</p>
+            <!--DONATE-OLD
             <dl class="rows don-rows">
               <div class="row"><dt>PAYPAL</dt><span class="lead"></span><dd id="don-handle">@GregGuevara</dd></div>
               <div class="row"><dt>OR EMAIL</dt><span class="lead"></span><dd id="don-email">g.j.guevara@gmail.com</dd></div>
@@ -662,7 +686,28 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center}
                 <li>Search for @GregGuevara or g.j.guevara@gmail.com.</li>
                 <li>Check that the recipient shows as 12740362 Canada Inc. before you send.</li>
               </ol>
+            </div>DONATE-OLD-->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOIN -->
+    <section class="view" data-view="join" hidden aria-labelledby="h-join">
+      <div class="win mid">
+        <div class="win-bar"><span><b>JOIN.TXT</b></span></div>
+        <div class="win-body">
+          <header class="vhead"><h2 id="h-join">JOIN</h2></header>
+          <div class="doc">
+            <p class="preamble">WE HAVE METASTASIZED. SPLINTER CCCELLS HAVE STARTED POPPING UP ALL OVER THE GLOBE. ARE YOU A PERSON OF CLOUT OR AN OTHERWISE TALENTED ARTIST THAT SEEK TO DEVOTE YOUR LIFEBLOOD TO THE MISSION OF CCCROMMUNITY? SHOOT YOUR SHOT BUCKO, PITCH HOWEVER YOU LIKE—</p>
+            <div class="branches">
+              <div class="branch"><h3>AUSTIN BRANCH (THE ACCRU) (they accru capital)</h3><p>To attempt to join the ACCRU contact Roenn</p><a href="mailto:roennreeds@gmail.com">roennreeds@gmail.com</a></div>
+              <div class="branch"><h3>NEW YORK BRANCH (THE NYCCCRU)</h3><p>To attempt to join the NYCCCRU make your pitch to <a class="join-link" href="mailto:cccruinbox@gmail.com">cccruinbox@gmail.com</a> until they get their website up</p></div>
+              <div class="branch"><h3>SYDNEY AUSTRALIA BRANCH (The AussieCRU)</h3><p>Make your pitch to—</p><a href="mailto:martincitopantsagent@jagged.biz">martincitopantsagent@jagged.biz</a></div>
+              <div class="branch"><h3>THE ORLANDO FLORIDA BRANCH (The CCoRlandU)</h3><p>Make your pitch by DMing</p><a href="https://x.com/TimmyMcAl" target="_blank" rel="noopener">https://x.com/TimmyMcAl</a><p>Also CC / send a copy to <a class="join-link" href="mailto:cccruinbox@gmail.com">cccruinbox@gmail.com</a> for all requests</p></div>
             </div>
+            <p class="mp">If you would like to create a splinter cccell in your city email <a class="join-link" href="mailto:cccruinbox@gmail.com">cccruinbox@gmail.com</a> (you must have Clout unfortunately)</p>
+            <p class="mp key">Communities are special because of their EXCLUSIVITY. If one of these organizations is not a good fit on either end, DO NOT BE DISCOURAGED—CREATE YOUR OWN. If a TINY PERCENTAGE of us did anything to solve the problem of atomization for themselves by building IN-PERSON COMMUNITY, the problem of atomization would be solved for EVERYONE.</p>
           </div>
         </div>
       </div>
@@ -708,16 +753,6 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center}
   <footer class="keys"><span id="keys">↑↓ MOVE · ENTER OPEN</span><span>© 2026 CCCRU · TORONTO, ON</span></footer>
 </div>
 
-<!-- ESC PROMPT -->
-<div class="modal" id="esc-modal" hidden role="dialog" aria-modal="true" aria-labelledby="esc-q">
-  <div class="modal-box">
-    <p id="esc-q">RETURN HOME?</p>
-    <div class="menu h" id="esc-yn">
-      <button class="mi" type="button" data-item="y" data-key="y"><span class="n">&gt; Y</span></button>
-      <button class="mi" type="button" data-item="n" data-key="n"><span class="n">&gt; N</span></button>
-    </div>
-  </div>
-</div>
 
 <div class="crt" aria-hidden="true"></div>
 <div class="roll a" aria-hidden="true"></div>
@@ -742,10 +777,10 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center}
 // proudest: { title, url }, or a list of them [{ title, url }, ...]. Each title is shown in caps and links to its url.
 const MEMBERS = [
   { id:'jreg',    handle:'JREG',                file:'001', subscribers:579000, videos:null, since:null,
-    bio:"Greg Guevara, known online as JREG, is a Canadian YouTuber, musician and political satirist born in Ottawa. His main channel is known for sketches and songs about political ideologies, and it grew after his video “Political Compass Rap” went viral. He also posts on his channels Greg Guevara and Jred.\n\nHe co-hosts the Horseshoe Theory podcast with Art Chad, where they talk with YouTubers, artists and academics, and the two of them co-founded the CCCRU. In 2022 he ran a satirical campaign for mayor of Ottawa, and in 2024 he released his debut album, “Postmodern Love Songs.”",
+    bio:"JREG created the CCCRU with Art Chad in 2023. It was a huge mistake and he will live to regret it. JREG is worried this bio is being pulled off the internet by some clanker. JREG has started talking in the third person and can't stop. Help JREG. Help JREG!!",
     proudest:{ title:'', url:'' }, channel:'https://www.youtube.com/@jreg' },
   { id:'artchad', handle:'ART CHAD',            file:'002', subscribers:171000, videos:null, since:null,
-    bio:"Brogan Woodman makes original video essays as Art Chad. His videos cover art, politics, philosophy, internet culture and generational change. He started the channel in 2021.\n\nHe co-hosts the Horseshoe Theory podcast with JREG, where they talk with YouTubers, artists and academics, and the two of them co-founded the CCCRU. He is from Nova Scotia and lives in Toronto.",
+    bio:"Brogan Woodman incubated the Prototype Studio in his basement for 6 months while the rest of us brokies ran around scrounging up the financial and social capital to get an office space.\n\nHe is a Nova Scotian nationalist, cohost of the Horseshoe Theory podcast and covers art, politics, philosophy, internet culture and generational change. He started the channel in 2021. He met JREG outside a Dollarama in Ottawa and the rest was history.",
     proudest:{ title:'', url:'' }, channel:'https://www.youtube.com/@artchad' },
   { id:'duncan',  handle:'DUNCAN CLARKE',       file:'003', subscribers:274000, videos:null, since:null,
     bio:"Duncan Clarke makes video essays about the human experience. He has a background in cognitive science, and his main interests are psychology, philosophy of mind, linguistics and literature.\n\nHe is known for explaining the humanities through meme formats such as tier lists and icebergs. He is a founding member of the CCCRU and lives in Toronto.",
@@ -782,6 +817,9 @@ const MEMBERS = [
   { id:'hoser',    handle:'HOSER',               file:'009', subscribers:1000000, videos:null, since:null,
     bio:"hoser makes videos about geopolitics, economics and history. Each video looks at a country: how it works, what is going well or badly for it, and where it might be headed. Countries are usually drawn as an animal native to them, coloured in their flag. He started the channel in 2021, and it passed one million subscribers in 2026.",
     proudest:{ title:'', url:'' }, channel:'https://www.youtube.com/@h0ser' },
+  { id:'alwaysslightlysleepy', handle:'ALWAYSSLIGHTLYSLEEPY', file:'010', subscribers:237000, videos:null, since:null,
+    bio:"AlwaysSlightlySleepy makes ASMR videos on YouTube, made for relaxing and falling asleep to. She has been posting on her channel since 2015.",
+    proudest:{ title:'Tofu Creep', url:'https://www.youtube.com/@sleepysupplementals2058/search?query=tofu%20creep' }, channel:'https://www.youtube.com/@alwaysslightlysleepy' },
 ];
 
 // Rhizome. Owners come from MEMBERS above; everyone else is listed here.
@@ -789,10 +827,10 @@ const MEMBERS = [
 // projects: shown under the name. Every link means "came to studio by".
 const RZ_PEOPLE = [
   { id:'harper',     label:"HARPER O'CONNOR",  kind:'immigrant' },
-  { id:'jj',         label:'JJ MCCULLOUGH',    kind:'immigrant' },
-  { id:'roenn',      label:'ROENN',            kind:'immigrant' },
+  { id:'jj',         label:'JJ MCCULLOUGH',    kind:'immigrant', note:"JJ, Jreg's mentor, had a studio in Vancouver that Jreg based the functioning of the CCCRU around, with the impetus of making it cooler in every possible way. Jreg moved to Toronto to create the studio because JJ commanded him to. The Vancouver Studio later fucking died, but we emerged from its corpse much more successful, cooler, and better cohered. We hope to be succeeded and surpassed similarly." },
+  { id:'roenn',      label:'ROENN REEDS',      kind:'immigrant', note:'FOUNDER OF THE ACCRU' },
   { id:'wormwood',   label:'WORMWOOD',         kind:'guest' },
-  { id:'volksgeist', label:'VOLKSGEIST',       kind:'guest' },
+  { id:'volksgeist', label:'VOLKSGEIST',       kind:'guest', note:'FOUNDER OF THE NYCCCRU' },
   { id:'janegatsby', label:'JANE GATSBY',      kind:'guest' },
   { id:'cjthex',     label:'CJ THE X',         kind:'guest' },
   { id:'ben',        label:'BEN FROM CANADA',  kind:'guest' },
@@ -802,16 +840,24 @@ const RZ_PEOPLE = [
   { id:'alexavila',  label:'ALEX AVILA',       kind:'guest' },
   { id:'saplow',     label:'SAPLOW',           kind:'guest' },
   { id:'turkeytom',  label:'TURKEY TOM',       kind:'guest' },
-  { id:'audrey',     label:'HERGANOID',        kind:'guest' },
+  { id:'audrey',     label:'HERGANOID',        kind:'guest', url:'https://www.youtube.com/@herganoid' },
   { id:'hegelianegirls', label:'HEGELIAN E-GIRLS', kind:'guest' },
   { id:'wilbursoot', label:'WILBUR SOOT',      kind:'guest' },
   { id:'simleviathan', label:'THE SIMULATED LEVIATHAN', kind:'guest' },
   { id:'sharjeel',   label:'SHARJEEL.MP4',     kind:'guest' },
+  { id:'martincitopants', label:'MARTINCITOPANTS', kind:'guest', note:'OWNER OF THE AUSSIECRU' },
+  { id:'codebullet', label:'CODE BULLET',      kind:'guest' },
+  { id:'caseysimpson', label:'CASEY SIMPSON',  kind:'guest' },
+  { id:'kloy',       label:'KLOY',             kind:'guest' },
+  { id:'nickland',   label:'NICK LAND',        kind:'guest' },
+  { id:'curtisyarvin', label:'CURTIS YARVIN',  kind:'guest' },
+  { id:'markfisher', label:'MARK FISHER',      kind:'guest', note:'Fisher was an avid fan of JJ McCullough and would later give his blessing to start the CCCRU before his untimely murder by the Clinton Foundation' },
 ];
 // Groups are drawn as dashed boxes around their people.
 const RZ_GROUPS = [
-  { id:'nycccru',   label:'NYCCCRU',         nodes:['wormwood', 'volksgeist'] },
-  { id:'accru',     label:'ACCRU',           nodes:['roenn'] },
+  { id:'nycccru',   label:'NYCCCRU',         nodes:['wormwood', 'volksgeist', 'alexavila'] },
+  { id:'aussiecru', label:'AUSSIECRU',       nodes:['martincitopants', 'codebullet'] },
+  { id:'accru',     label:'ACCRU',           nodes:['roenn', 'pfjung'] },
   { id:'citworld',  label:'CITARELLA-WORLD', nodes:['citarella'] },
 ];
 const RZ_LINKS = [
@@ -823,8 +869,18 @@ const RZ_LINKS = [
   ['gokanaru', 'onedime'], ['gokanaru', 'saplow'], ['gokanaru', 'turkeytom'],
   ['oki', 'turkeytom'],
   ['artchad', 'netloss'], ['artchad', 'audrey'],
-  ['netloss', 'hegelianegirls'], ['artchad', 'wilbursoot'], ['duncan', 'simleviathan'], ['jreg', 'sharjeel'],
+  ['netloss', 'hegelianegirls'], ['artchad', 'wilbursoot'], ['jreg', 'sharjeel'],
+  ['simleviathan', 'hegelianegirls'], ['codebullet', 'martincitopants'], ['jj', 'markfisher'], ['jj', 'caseysimpson'], ['jreg', 'kloy'], ['janegatsby', 'nickland'], ['janegatsby', 'curtisyarvin'], ['martincitopants', 'netloss'], ['audrey', 'alwaysslightlysleepy'],
 ];
+// Stories shown when the pointer is over a connection (either order of ids works).
+const RZ_STORIES = {
+  'jreg|jj': "I left a comment on one of JJ’s videos saying that an old clip of him doing his political punditry with a moustache looked like him pretending to be himself with a moustache. He then emailed me predictably chastising me for not talking enough about Canada in my videos.",
+  'artchad|netloss': "Art Chad met NetLoss in 8th grade home room, where they bonded over mornings shared marvelling at the classroom world map together. Brogan’s favourite country in 8th Grade was Timor L’Est",
+  'jreg|hoser': "in the midst of winter I met Greg in the frozen wasteland of Ottawa. We bonded over the lack of souls. Two years later he helped me escape to Toronto. The rest has been history",
+  'jreg|harper': "Greg DM’d me when I was working for the government, undercover in Kansas. As soon as I visited the studio, I quit my job for the fascist US government and moved to KKKanada",
+  'jreg|duncan': "I referenced Greg’s introvert video in my MBTI video and posted it to his subreddit. He commented on the video from his main account. JJ McCullough had also DM’d me on Twitter early in my youtube career, since he had seen some of my videos. One day, walking in Toronto, I passed the two of them, who were with Brogan. I approached them and struck up a conversation. They initially assumed this was a fan interaction, but eventually the penny dropped that they had seen my videos too. They invited me to dinner with them. I told them I had already eaten. Greg looked me in the eye and said “you should come to dinner with us.”",
+  'jreg|artchad': "I encountered Greg outside a lowerclass market we both purchased our protein slop at. It was in the midst of mass social unrest in Ottawa Ontario and he had a raging erection. Impressed by his gall, I invited him to get drinks with me.",
+};
 
 // ASCII portraits (generated from member photos). Members without one show static.
 const PORTRAITS = {
@@ -837,12 +893,6 @@ const PORTRAITS = {
   onedime: {"art":["                ⢀⣠⣴⣶⠿⠿⠿⠿⢷⣶⣶⡶⠷⣶⣶⣄                    ","              ⢠⣾⠟⠋⠁ ⢀⣤⣀⡀      ⠈⠻⣷⡀                  ","             ⢠⣿⠃    ⠈⠉⠛⠿        ⠘⠿⣶⡄                ","            ⣠⡿⠃ ⢀⣤⡦         ⠿⠿⠃   ⠈⣿⡆               ","          ⢀⣼⡟⠁⣠⣾⠟⠋  ⢀⣠⣤⣦⣤⣄⣀⣀⣀⣀⡀    ⠻⣧⣄              ","         ⢀⣾⠏  ⠛⠁  ⢀⣴⡿⠋⠁ ⠉⠉⠙⠛⠛⠛⠻⢿⣦⡀⣴⣄⠈⣿⡆             ","         ⣼⡏    ⢀⡀ ⢸⣿            ⠙⣿⡜⢿ ⣿⡇             ","         ⣿⠁  ⢀⣴⠿⠃⣠⣿⠃             ⠘⣿⡄⢠⣿⠁             ","         ⣿⡀  ⢾⡏⢠⣾⠟⠁ ⣀⣀⣀⣀⣀         ⢸⣷⢸⣿              ","         ⢿⣇⣀⡀  ⣿⠏ ⠸⠿⠛⠛⣻⡿⠿⠿⠿⠆  ⠠⣶⣿⣿⣿⣿⣾⡟              ","         ⠘⣿⠟⢿⣦⡀⣿    ⣾⢿⣿⡿⢿⣦  ⢠⣤⣴⣿⣿⢷⣦⣿⣿⠁              ","         ⢸⣿  ⠹⣷⡛      ⠉⠁    ⢸⣿ ⠉⠉ ⠉⣿⡇               ","         ⠸⣿ ⢰⣷⠻⠇             ⢿⣦    ⣿⡇               ","          ⢻⣧⡀⠛             ⢀⣀ ⣿⡇   ⣿⡇               ","           ⠙⣿⣷⣦⣄           ⠛⠛⠁⠈    ⣿⠃               ","            ⢸⣿⣿⣿⡄  ⣴⡄   ⢀⣠⣤⣶⢶⣶⣶⣦⡀ ⢸⣿                ","            ⠈⠿⣿⣿⣿⡀ ⠸⣿   ⠛⠛⢉⣤⣀⣀⣀⡙⠛ ⣾⡇                ","              ⢸⣿⢻⣧        ⠈⠉⠙⠛⢛⡁ ⣰⡿                 ","              ⢸⣿ ⠻⣷⣄⣀         ⠸⣿⣰⡿⠃                 ","             ⢀⣼⣿  ⠈⠙⠛⠿⠿⣶⣶⣦⣤⣤⣤⣤⣤⣾⠟⠁                  ","            ⢀⣿⢻⣿          ⠉⠉⠉⠉⠙⢿⣦⣀                  ","            ⣾⡏⠈⢿⣆              ⠈⢿⣿⠿⠿⢶⣶⣶⣤⣤⣄⣀⡀        ","           ⢠⣿⠇ ⠈⠻⣷⣄             ⠈⣿⡆    ⠉⠉⠙⠛⠛⠿⢷⣶⣄    ","         ⢀⣴⠟⠁    ⠈⢿⣦⡀    ⢠⡄      ⠘⣿⡄          ⠈⠻⣧⡀  ","       ⢀⣴⡿⠋        ⠙⢿⣦   ⠘⣿⡄      ⢹⣷            ⠹⣷  ","     ⢀⣴⡿⠋            ⠻⣷⡄  ⠘⣿⡄      ⣿⡇            ⢻⣧ ","   ⢀⣴⡿⠋               ⠘⢿⣦  ⠈⠁      ⢸⣧            ⠈⢿⣆","  ⣠⡾⠋                   ⠻⣷⣄        ⠸⣿             ⠘⣿"],"lvl":["0000000000000000444444444444444400000000000000000000","0000000000000044444144441111114444000000000000000000","0000000000000444111144441111111144440000000000000000","0000000000004441444111111111444111444000000000000000","0000000000444444441144444444444111144400000000000000","0000000004441144114444414444444444444440000000000000","0000000004411114414411111111111144441440000000000000","0000000014411444444411111111111114444440000000000000","0000000014411444444144444111111111444410000000000000","0000000004444114414444444444114444444400000000000000","0000000004444444111144444411444444444400000000000000","0000000004411444111111441111441441444000000000000000","0000000004414444111111111111144111144000000000000000","0000000000444411111111111114414411144000000000000000","0000000000044444111111111114444111144000000000000000","0000000000004444411441114444444441440000000000000000","0000000000004444441441114444444441440000000000000000","0000000000000044441111111144444414400000000000000000","0000000000000044144441111111114444400000000000000000","0000000000000444114444444444444444000000000000000000","0000000000004444111111111144444444000000000000000000","0000000000004444411111111111111444444444444400000000","0000000000044414444111111111111144411114444444440000","0000000004444111144441111441111114441111111111444400","0000000444411111111444111444111111441111111111114400","0000044441111111111114441144411111144111111111111440","0004444111111111111111444114411111144111111111111444","0044411111111111111111114441111111144111111111111144"]},  // from line art drawn by Harper
   netloss: {"art":["                  ⢀⣀⣠⣤⣤⣤⣤⣤⣀⣀                        ","              ⣀⣴⣶⠿⠟⠛⠋⠉⠉⠉⠉⠉⠛⠛⠿⣶⣤⣀                    ","             ⣴⡟⠉              ⠙⠻⣷⣄⡀                 ","            ⢸⡿                   ⠙⢿⣦⡀               ","            ⣾⡇                     ⠙⢿⣄              ","            ⣿⡇                      ⢨⣿              ","            ⣿⠁       ⢀⣤⣾⠿⠿⠿⠿⠿⣶⣶⣦⣤⣤⣤⣴⡾⠋              ","            ⣿        ⢸⡟        ⠈⠉⠉⠉⣿⡇               ","           ⢰⣿        ⠸⣿            ⣿⡇               ","           ⠘⣿⣀⣀⣤⣄⡀ ⣴⣶⠿⠟            ⣿⡇               ","           ⣾⡟⠛⠻⢿⣟⠻⢷⣿⣤⣀           ⢀⣀⣿⣿⣷⣦⡄            ","           ⢿⣇  ⠈⣿⣤⣼⣿⠉⠛⠿⣶⡾⠿⠿⠿⡿⢿⣶⣿⡿⢟⣛⣻⡏⣿⡟             ","           ⠘⣿⡄⠰⣿⠙⠋⠉⠁   ⢸⣇⣴⣿⣾⢏⣼⡏⠸⣿⡺⢿⣿⣱⡿⠁             ","            ⠘⢿⣤⣉⣀      ⠸⣿⣬⣿⣷⣾⠏  ⢻⣿⣿⡟⠋               ","              ⣿⡟⠛⣤      ⠈⠉⠉⠉⢿⣧⣄   ⣿⠇                ","              ⣿⡇ ⣿⡀     ⢀⣴⡆⣀⣀⣭⣥⣤⣤⣸⣿                 ","             ⢀⣿⠇ ⣿⡇     ⠈⠋⠘⠛⢻⣯⣽⣿⣿⣿⠇                 ","           ⣠⣾⣿⣿⢀ ⠸⣷⡀          ⠉⠁⣾⣏⡀                 ","         ⢀⣾⢿⣿⣿⡇⢸⡇ ⠈⠻⢷⣦⣤⣀⡀      ⣰⣿⣿⣿⣦⣤⣶⣶⣶⣶⣦⣄⡀        ","        ⣀⣾⠏⢼⣿⡟ ⢸⣿    ⠈⠉⠛⠻⢿⣶⣶⣶⣤⣶⡿⣿⠇⠈⠉⠁    ⠈⠙⠻⣷⣄      ","    ⣠⣴⡾⠿⣻⡟ ⢸⡇  ⠈⣿⡀ ⢰⣶     ⢀⣶⣦⡁ ⣼⡟           ⠈⢿⣆     ","⣤⣴⣶⠿⠋⠁ ⢠⣿⠃ ⢸⣿   ⢿⡇ ⢸⡟    ⢀⣾⠏⢹⣷⣼⡟             ⠈⢿⣆    ","⠉⠁     ⣸⡟  ⠸⣿   ⢸⣿ ⣿⡇ ⢀⣴⣶⠿⠋ ⠘⣿⠟               ⠘⣿⡄   ","       ⣿⣧⣴⡾⣿⡟   ⠈⣿⡄⠈ ⣰⡿⠋                       ⠹⣷⡀  ","       ⠻⠋⠁ ⢿⡇    ⠻⡇ ⣰⡿⠁                         ⠙⣿⡄ ","           ⢸⣷      ⢰⣿⠁                           ⠹⣿⡀","            ⢿⣆    ⢀⣿⠇                             ⢹⣷","            ⠈⠻⣷⣄  ⣼⡟                              ⢸⣿"],"lvl":["0000000000000000004444444444000000000000000000000000","0000000000000044444444444444444400000000000000000000","0000000000000444111111111111114444400000000000000000","0000000000004411111111111111111114444000000000000000","0000000000004411111111111111111111144400000000000000","0000000000014411111111111111111111114410000000000000","0000000000014411111114444444444444444400000000000000","0000000000014111111114411111111444444000000000000000","0000000000044111111114411111111111144000000000000000","0000000000044444441444411111111111144000000000000000","0000000000044444444444111111111114444444000000000000","0000000000044114444444444444444444444440000000000000","0000000000044444444411144444444444444440000000000000","0000000000004444411111144444441144444000000000000000","0000000000000144441111114444444111440000000000000000","0000000000000044144111114444444444400000000000000000","0000000000000444144111114444444444400000000000000000","0000000000044444144411111111114444400000000000000000","0000000004444444414444444111111444444444444400000000","0000000044444414411114444444444444444111144444000000","0000444444144114441441111144441441111111111144400000","4444441444144111441441111444444411111111111114440000","4411111441144111441441444441444111111111111111444000","1111111444444111444414441111111111111111111111144400","1111111444144111144144411111111111111111111111114440","1111111111144111111444111111111111111111111111111444","1111111111114411114441111111111111111111111111111144","1111111111114444114411111111111111111111111111111144"]},  // from line art drawn by Harper
 };
-
-// Dictates (the blog). On a normal web host there is no shared database, so posts live here.
-// List them newest first. Use \n\n in body for a paragraph break. byline is shown as "SIGNED:".
-const DICTATES = [
-  // { title:'Title of the post', byline:'THE CCCRU', date:'2026-12-10', body:'First paragraph.\n\nSecond paragraph.' },
-];
 
 // Hotline address.
 const HOTLINE_EMAIL = 'CCCRUinbox@gmail.com';
@@ -1122,9 +1172,10 @@ const PATHS = {
   dictates:'C:\\CCCRU\\DICTATES\\', hotline:'C:\\CCCRU\\HOTLINE.TXT', vault:'C:\\CCCRU\\VAULT\\???'
 };
 PATHS.donate = 'C:\\CCCRU\\DONATE.TXT';
+PATHS.join = 'C:\\CCCRU\\JOIN.TXT';
 const KEYS = {
-  home:'↑↓ MOVE · ENTER OPEN · 1–6 JUMP', personnel:'↑↓ MOVE · ENTER SELECT · ESC HOME',
-  vault:'←→ MOVE · Y / N · ESC HOME', rhizome:'SCROLL TO ZOOM · TAB TO NODES · ESC BACK', standard:'ESC BACK'
+  home:'↑↓ MOVE · ENTER OPEN · 1–7 JUMP', personnel:'↑↓ MOVE · ENTER SELECT · ESC HOME',
+  vault:'←→ MOVE · Y / N · ESC HOME', rhizome:'SCROLL TO ZOOM · TAB TO NODES · ESC HOME', standard:'ESC BACK'
 };
 let current = 'splash';
 let stdBack = 'personnel';
@@ -1132,7 +1183,6 @@ const ON_SHOW = {};
 
 function backTarget(){
   if (current === 'standard') return stdBack;
-  if (current === 'rhizome') return 'personnel';
   return null;
 }
 function show(name){
@@ -1324,32 +1374,15 @@ const gateMenu = makeMenu($('#gate-menu'), v => { if (v === 'standard') stdBack 
 ON_SHOW.personnel = () => gateMenu.enter(0);
 ON_SHOW.manifesto = () => $('#manifesto-win').focus({ preventScroll:true });
 
-/* ---------------- ESC: up one layer in personnel, otherwise Return Home? ---------------- */
-const modal = $('#esc-modal');
-let lastFocus = null;
-function closeModal(){ modal.hidden = true; staticFx.redraw(); if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll:true }); }
-const escMenu = makeMenu($('#esc-yn'), v => {
-  if (v === 'y') { modal.hidden = true; show('home'); }
-  else closeModal();
-}, true);
+/* ---------------- ESC: up one layer from a member file, otherwise straight home ---------------- */
 function escape(){
   if (current === 'splash' || current === 'home') return;
-  const up = backTarget();
-  if (up) { show(up); return; }
-  lastFocus = document.activeElement;
-  modal.hidden = false;
-  escMenu.enter(0);
+  show(backTarget() || 'home');
 }
-modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
-modal.addEventListener('keydown', e => { if (e.key === 'Tab') { e.preventDefault(); const b = modal.querySelectorAll('.mi'); (document.activeElement === b[0] ? b[1] : b[0]).focus(); } });
 $('#sb-esc').addEventListener('click', escape);
 
 document.addEventListener('keydown', e => {
   if (current === 'splash') return;
-  if (!modal.hidden){
-    if (e.key === 'Escape') { e.preventDefault(); closeModal(); }
-    return;
-  }
   if (e.key === 'Escape') { e.preventDefault(); escape(); return; }
   const m = current === 'home' ? homeMenu : current === 'personnel' ? gateMenu : (current === 'vault' && !$('#vault-warn').hidden) ? vaultMenu : null;
   if (!m || isField(document.activeElement) || m.root.contains(document.activeElement)) return;
@@ -1642,7 +1675,7 @@ function buildRhizome(){
   });
   RZ_PEOPLE.forEach((g, i) => {
     const a = i / RZ_PEOPLE.length * Math.PI * 2;
-    const n = { id:g.id, label:g.label, kind:g.kind, projects:g.projects || [], x:W/2 + Math.cos(a) * W * 0.38, y:H/2 + Math.sin(a) * H * 0.38, vx:0, vy:0 };
+    const n = { id:g.id, label:g.label, kind:g.kind, note:g.note || '', url:g.url || '', projects:g.projects || [], x:W/2 + Math.cos(a) * W * 0.38, y:H/2 + Math.sin(a) * H * 0.38, vx:0, vy:0 };
     nodes.push(n); byId[n.id] = n;
   });
   const links = RZ_LINKS.filter(l => byId[l[0]] && byId[l[1]]).map(l => ({ s:byId[l[0]], t:byId[l[1]], type:'visit' }));
@@ -1654,8 +1687,34 @@ function buildRhizome(){
     G.rect = svgEl('rect', { rx:4 }); G.text = svgEl('text', {}); G.text.textContent = G.label;
     G.el.append(G.rect, G.text); gg.append(G.el);
   });
-  links.forEach(l => { l.el = svgEl('line', { class:'rz-link ' + l.type }); gl.append(l.el); });
-  svg.append(gg, gl, gn);
+  const gh = svgEl('g', {});
+  const pop = $('#rz-pop');
+  function movePop(e){
+    if (pop.hidden) return;
+    const r = wrap.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+    let x = e.clientX - r.left + 16, y = e.clientY - r.top + 16;
+    if (x + w > r.width - 8) x = Math.max(8, e.clientX - r.left - w - 16);
+    if (y + h > r.height - 8) y = Math.max(8, e.clientY - r.top - h - 16);
+    pop.style.left = x + 'px'; pop.style.top = y + 'px';
+  }
+  function showPop(l, e){
+    pop.textContent = '';
+    const who = document.createElement('span'); who.className = 'who'; who.textContent = l.s.label + ' — ' + l.t.label;
+    const txt = document.createElement('span'); txt.textContent = l.story;
+    pop.append(who, txt); pop.hidden = false; movePop(e);
+  }
+  function hidePop(){ pop.hidden = true; }
+  hidePop();
+  links.forEach(l => {
+    l.story = RZ_STORIES[l.s.id + '|' + l.t.id] || RZ_STORIES[l.t.id + '|' + l.s.id] || '';
+    l.el = svgEl('line', { class:'rz-link ' + l.type + (l.story ? ' story' : '') }); gl.append(l.el);
+    if (!l.story) return;
+    l.hit = svgEl('line', { class:'rz-hit', 'vector-effect':'non-scaling-stroke' }); l.hit._link = l; gh.append(l.hit);
+    l.hit.addEventListener('pointerenter', e => { if (!drag && !pan) { traceLink(l); showPop(l, e); } });
+    l.hit.addEventListener('pointermove', e => { if (!drag && !pan) movePop(e); });
+    l.hit.addEventListener('pointerleave', () => { if (!drag && !pan) { hidePop(); trace(null); } });
+  });
+  svg.append(gg, gl, gh, gn);
 
   function neighbors(n){
     const out = [];
@@ -1666,6 +1725,7 @@ function buildRhizome(){
   function trace(n){
     if (n === traced) return;
     traced = n;
+    if (n) hidePop();
     svg.classList.toggle('tracing', !!n);
     nodes.forEach(o => o.el.classList.remove('hot'));
     links.forEach(l => l.el.classList.remove('hot'));
@@ -1677,10 +1737,20 @@ function buildRhizome(){
     const KIND = { member:'OWNER · FILE ' + n.file, immigrant:'IMMIGRANT OWNER', guest:'GUEST' };
     let s = (n.kind === 'member' ? '[' + n.label + ']' : n.label) + ' · ' + KIND[n.kind];
     if (n.groups) s += ' · ' + n.groups.map(G => G.label).join(', ');
+    if (n.note) s += ' · ' + n.note;
     if (n.projects.length) s += ' · PROJECTS: ' + n.projects.join(', ');
     s += ' — CONNECTIONS: ' + (neighbors(n).join(', ') || 'NONE');
     if (n.kind === 'member') s += ' — SELECT TO OPEN FILE';
     read.textContent = s;
+  }
+
+  function traceLink(l){
+    traced = l;
+    svg.classList.add('tracing');
+    nodes.forEach(o => o.el.classList.remove('hot'));
+    links.forEach(k => k.el.classList.remove('hot'));
+    groups.forEach(G => G.el.classList.remove('hot'));
+    l.el.classList.add('hot'); l.s.el.classList.add('hot'); l.t.el.classList.add('hot');
   }
 
   let alpha = 1, raf = 0, drag = null, pan = null;
@@ -1690,24 +1760,41 @@ function buildRhizome(){
     n.projects = n.projects || [];
     n.hw = Math.max(28, (n.label.length + 2) * 5.8, ...n.projects.map(pj => (pj.length + 2) * 4.6)) + 8;
     n.hh = 17 + n.projects.length * 8;   // half height of the label box
-    n.oy = n.kind === 'member' ? -14 : 16 + n.projects.length * 8;   // label box centre, relative to the node
+    n.oy = n.kind === 'member' ? -17 : 16 + n.projects.length * 8;   // label box centre, relative to the node
     if (n.groups) { n.hh += 5; n.oy -= 5; }   // room for the group's name above
     const g = svgEl('g', { class:'rz-node ' + n.kind, tabindex:'0', role: n.kind === 'member' ? 'button' : 'img',
       'aria-label': n.kind === 'member' ? n.label + ', owner. Open file.' : n.label + (n.kind === 'immigrant' ? ', immigrant owner' : ', guest') });
     const inner = svgEl('g', {}); g.append(inner); n.inner = inner;
-    if (n.kind === 'member') inner.append(svgEl('rect', { x:-8, y:-8, width:16, height:16, filter:'url(#rzglow)' }));
+    if (n.kind === 'member') inner.append(svgEl('rect', { x:-11, y:-11, width:22, height:22, filter:'url(#rzglow)' }));
     else if (n.kind === 'immigrant') inner.append(svgEl('circle', { r:8, class:'outer' }), svgEl('circle', { r:3.2, class:'inner', filter:'url(#rzglow)' }));
     else inner.append(svgEl('circle', { r:6 }));
-    const label = svgEl('text', { x:0, y: n.kind === 'member' ? -16 : 24, 'text-anchor':'middle' });
+    const label = svgEl('text', { x:0, y: n.kind === 'member' ? -19 : 24, 'text-anchor':'middle' });
     label.textContent = n.kind === 'member' ? '[' + n.label + ']' : n.label;
     inner.append(label);
+    if (n.id === 'cjthex'){
+      g.classList.add('cj');
+      label.textContent = '';
+      const t1 = svgEl('tspan', {}); t1.textContent = 'CJ THE ';
+      const tx = svgEl('tspan', { class:'cj-x' }); tx.textContent = 'X';
+      label.append(t1, tx);
+      const big = svgEl('text', { x:0, y:24, 'text-anchor':'middle', class:'cj-big' }); big.textContent = 'X';
+      const riv = svgEl('text', { x:0, y:58, 'text-anchor':'middle', class:'cj-rival' }); riv.textContent = 'STUDIO RIVAL';
+      inner.append(big, riv);
+      n.cjFit = () => {
+        try {
+          const full = label.getComputedTextLength(), xw = tx.getComputedTextLength();
+          if (full > 0 && xw > 0){ big.style.setProperty('--dx', (full / 2 - xw / 2).toFixed(1) + 'px'); big.style.setProperty('--sx', ((full + 12) / xw).toFixed(2)); }
+        } catch(_){}
+      };
+    }
     n.projects.forEach((pj, i) => { const sub = svgEl('text', { x:0, y:41 + i * 16, 'text-anchor':'middle', class:'sub' }); sub.textContent = '\u2022 ' + pj; inner.append(sub); });
     gn.append(g); n.el = g;
+    if (n.cjFit) { n.cjFit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(n.cjFit); }
     g.addEventListener('pointerenter', () => { if (!drag && !pan) trace(n); });
     g.addEventListener('pointerleave', () => { if (!drag && !pan) trace(null); });
     g.addEventListener('focus', () => trace(n));
     g.addEventListener('blur', () => trace(null));
-    g.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && n.kind === 'member') { e.preventDefault(); openFile(n.id); } });
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { if (n.kind === 'member') { e.preventDefault(); openFile(n.id); } else if (n.url) { e.preventDefault(); window.open(n.url, '_blank', 'noopener'); } } });
     g.addEventListener('pointerdown', e => {
       if (pointers.size > 0) return;
       e.stopPropagation(); e.preventDefault();
@@ -1733,7 +1820,7 @@ function buildRhizome(){
     if (pointers.size === 2){
       const [a, b] = Array.from(pointers.values());
       pinch = { d:Math.hypot(a.x - b.x, a.y - b.y) }; pan = null;
-    } else { pan = { x:e.clientX, y:e.clientY }; svg.classList.add('panning'); }
+    } else { pan = { x:e.clientX, y:e.clientY, sx:e.clientX, sy:e.clientY, hit:e.target && e.target.closest ? e.target.closest('.rz-hit') : null }; svg.classList.add('panning'); hidePop(); }
   }, opt);
   svg.addEventListener('pointermove', e => {
     if (drag && e.pointerId === drag.id){
@@ -1761,11 +1848,18 @@ function buildRhizome(){
     if (drag && e.pointerId === drag.id){
       const d = drag; drag = null; d.n.fixed = false;
       if (!d.moved && d.n.kind === 'member') { openFile(d.n.id); return; }
+      if (!d.moved && d.n.url) { window.open(d.n.url, '_blank', 'noopener'); return; }
+      if (!d.moved) return;
       trace(null); return;
     }
     pointers.delete(e.pointerId);
     if (pointers.size < 2) pinch = null;
-    if (pointers.size === 0) { pan = null; svg.classList.remove('panning'); }
+    if (pointers.size === 0) {
+      const p0 = pan; pan = null; svg.classList.remove('panning');
+      const tap = p0 && Math.abs(e.clientX - p0.sx) + Math.abs(e.clientY - p0.sy) < 6;
+      if (tap && p0.hit && p0.hit._link) { traceLink(p0.hit._link); showPop(p0.hit._link, e); }
+      else if (tap) { hidePop(); trace(null); }
+    }
     else if (pointers.size === 1) { const p = Array.from(pointers.values())[0]; pan = { x:p.x, y:p.y }; }
   }
   svg.addEventListener('pointerup', endPointer, opt);
@@ -1828,6 +1922,7 @@ function buildRhizome(){
     return { x0:x0 - 4 * S, y0:y0 - 14 * S, x1:x1 + 4 * S, y1:y1 };
   }
   function paint(){
+    links.forEach(l => { if (!l.hit) return; l.hit.setAttribute('x1', l.s.x.toFixed(1)); l.hit.setAttribute('y1', l.s.y.toFixed(1)); l.hit.setAttribute('x2', l.t.x.toFixed(1)); l.hit.setAttribute('y2', l.t.y.toFixed(1)); });
     links.forEach(l => { l.el.setAttribute('x1', l.s.x.toFixed(1)); l.el.setAttribute('y1', l.s.y.toFixed(1)); l.el.setAttribute('x2', l.t.x.toFixed(1)); l.el.setAttribute('y2', l.t.y.toFixed(1)); });
     nodes.forEach(n => {
       n.el.setAttribute('transform', 'translate(' + n.x.toFixed(1) + ',' + n.y.toFixed(1) + ')');
@@ -2019,16 +2114,7 @@ async function initDictates(){
   if (dbState !== 'idle') return;
   dbState = 'connecting'; renderDictates();
   db = await getDb();
-  if (!db) {
-    // no Claude database on this host: show the posts written into DICTATES above, read-only
-    posts = DICTATES.filter(p => p && p.title).map((p, i) => ({
-      id:'post-' + i, title:String(p.title), body:String(p.body || ''), byline:String(p.byline || 'THE CCCRU'),
-      order:i, createdAt:(p.date && !isNaN(Date.parse(p.date + 'T12:00:00'))) ? Date.parse(p.date + 'T12:00:00') : undefined
-    }));
-    // number the posts oldest = #001
-    posts.forEach((p, i) => { if (p.createdAt === undefined) p.createdAt = posts.length - i; });
-    canWrite = false; dbState = 'online'; renderDictates(); return;
-  }
+  if (!db) { dbState = 'offline'; renderDictates(); return; }
   let user = null;
   try { user = await window.claude.use('user'); } catch(e){ user = null; }
   if (user) {
@@ -2070,7 +2156,7 @@ function renderDictates(){
     : dbState === 'offline' ? 'ARCHIVE OFFLINE' : 'ARCHIVE: CONNECTING…';
   dictList.textContent = '';
   if (dbState === 'idle' || dbState === 'connecting') { dictList.append(emptyBox('CONNECTING TO ARCHIVE…')); return; }
-  if (dbState === 'offline') { dictList.append(emptyBox('THE ARCHIVE CAN’T BE REACHED RIGHT NOW. TRY AGAIN LATER.')); return; }
+  if (dbState === 'offline') { dictList.append(emptyBox('THE ARCHIVE CAN’T BE REACHED FROM THIS VIEW. SIGN IN TO CLAUDE AND REOPEN THE SITE TO READ DICTATES.')); return; }
   if (!posts.length) { dictList.append(emptyBox(editable ? 'NO DICTATES ON FILE. SELECT [ + NEW DICTATE ] TO POST THE FIRST ONE.' : 'NO DICTATES ON FILE YET. CHECK BACK SOON.')); return; }
   const seq = posts.slice().sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
   const num = new Map(seq.map((p, i) => [p.id, i + 1]));
